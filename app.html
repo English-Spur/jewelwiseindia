@@ -2989,7 +2989,7 @@ input, textarea, select {
   const CREATOR_VIDEO_SRC = 'award-video.mp4';
   const WELCOME_AUDIO_SRC = 'welcome-audio.mp3';
   const WELCOME_AUDIO_EN_SRC = 'welcome-audio-en.mp3';
-  const FULL_GUIDE_AUDIO_SRC = 'full-guide-audio.mp3';
+  const FULL_GUIDE_AUDIO_SRC = 'guide-audio-bn.mp3';
   const GUIDE_AUDIO_BN_SRC = 'guide-audio-bn.mp3';
   const GUIDE_AUDIO_EN_SRC = 'guide-audio-en.mp3';
   function getWelcomeAudioSrc() {
@@ -6674,7 +6674,7 @@ input, textarea, select {
       toggleBtn.textContent = playing ? '⏸ Pause' : '▶ Play';
     }
     if (timeEl) {
-      const dur = isFinite(jwGuideEl.duration) && jwGuideEl.duration > 0 ? jwGuideEl.duration : (jwGuideLang === 'en' ? 156 : 186);
+      const dur = isFinite(jwGuideEl.duration) && jwGuideEl.duration > 0 ? jwGuideEl.duration : (jwGuideLang === 'en' ? 140 : 186);
       timeEl.textContent = formatAudioTime(jwGuideEl.currentTime) + ' / ' + formatAudioTime(dur);
     }
   }
