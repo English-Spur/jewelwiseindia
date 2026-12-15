@@ -6,14 +6,15 @@ Created by **Shovan Kapri (শোভন কাপড়ী)** — *15+ Years of 
 ---
 
 ## Upload to GitHub Pages (Zero Folders)
-Upload all **7 flat files** directly to the root of your GitHub repository using **Add file → Upload files → choose your files**:
+Upload all **8 flat files** directly to the root of your GitHub repository using **Add file → Upload files → choose your files**:
 1. `index.html` — Spinning Diamond Welcome Screen & Enter Button
 2. `app.html` — Complete JEWELLWISE INDIA Web Application
 3. `welcome-audio.mp3` — Bengali Welcome Audio with Soft Instrumental
 4. `welcome-audio-en.mp3` — English Welcome Audio with Soft Instrumental
-5. `full-guide-audio.mp3` — Complete Feature & How-To-Use Walkthrough Audio (Bengali)
-6. `award-video.mp4` — Forevermark Award Video
-7. `README.md` — Bilingual User Guide & Setup Documentation
+5. `guide-audio-bn.mp3` — Complete Feature & How-To-Use Walkthrough Audio (Bengali)
+6. `guide-audio-en.mp3` — Complete Feature & How-To-Use Walkthrough Audio (English)
+7. `award-video.mp4` — Forevermark Award Video
+8. `README.md` — Bilingual User Guide & Setup Documentation
 
 ---
 
