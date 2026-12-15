@@ -1056,10 +1056,10 @@ input, textarea, select {
             <button type="button" class="theme-btn" data-theme-choice="amethyst" title="Amethyst Velvet" style="background:#4C1D95;"></button>
           </div>
                               <div class="jw-guide-pill" role="group" aria-label="Portal Usage Guide Audio" style="display:inline-flex;align-items:center;gap:4px;background:rgba(212,175,55,0.14);border:1px solid var(--gold);border-radius:999px;padding:3px 6px;">
-            <button type="button" id="jw-guide-bn-btn" class="btn btn-gold" style="padding:4px 9px;font-size:0.74rem;border-radius:999px;white-space:nowrap;" title="পোর্টাল ব্যবহারবিধি শুনুন (বাংলা)">
+            <button type="button" id="jw-guide-bn-btn" data-play-guide="bn" class="btn btn-gold" style="padding:4px 9px;font-size:0.74rem;border-radius:999px;white-space:nowrap;" title="পোর্টাল ব্যবহারবিধি শুনুন (বাংলা)">
               🎧 গাইড (বাংলা)
             </button>
-            <button type="button" id="jw-guide-en-btn" class="btn btn-outline" style="padding:4px 9px;font-size:0.74rem;border-radius:999px;white-space:nowrap;border-color:var(--gold);color:var(--emerald-dark);background:#FFFFFF;" title="Listen to Portal Usage Guide (English)">
+            <button type="button" id="jw-guide-en-btn" data-play-guide="en" class="btn btn-outline" style="padding:4px 9px;font-size:0.74rem;border-radius:999px;white-space:nowrap;border-color:var(--gold);color:var(--emerald-dark);background:#FFFFFF;" title="Listen to Portal Usage Guide (English)">
               🎧 Guide (EN)
             </button>
           </div>
@@ -1082,7 +1082,7 @@ input, textarea, select {
         </div>
         <div style="display:flex;align-items:center;gap:10px;">
           <span id="jw-guide-bar-time" style="font-size:0.76rem;font-weight:700;color:#FDE68A;white-space:nowrap;">0:00 / 3:06</span>
-          <button type="button" id="jw-guide-bar-close" class="btn btn-outline" style="padding:4px 9px;font-size:0.75rem;color:#FFFFFF;border-color:rgba(255,255,255,0.4);">✕</button>
+          <button type="button" id="jw-guide-bar-close" title="Close Guide Player" style="padding:4px 10px;font-size:0.8rem;font-weight:700;background:rgba(255,255,255,0.14);color:#FEF08A;border:1px solid rgba(254,240,138,0.45);border-radius:8px;cursor:pointer;">✕</button>
         </div>
       </div>
 
@@ -1950,7 +1950,8 @@ input, textarea, select {
 }(typeof self !== 'undefined' ? self : this, function () {
   const CARAT_MG = 200;
   const POINTS_PER_CARAT = 100;
-  const TOLA_G = 11.6638038;
+  const TOLA_G = 11.664;
+  const AANA_G = 0.729; // 1 Bhori/Tola (11.664g) = 16 Aanas => 1 Aana = 0.729g
   const TROY_OZ_G = 31.1034768;
 
   // =========================================================
@@ -2060,6 +2061,7 @@ input, textarea, select {
       case 'points': mg = v * (CARAT_MG / POINTS_PER_CARAT); break; // 1 point = 2mg exact
       case 'ratti': mg = v * rMg; break;
       case 'tola': mg = v * TOLA_G * 1000; isBaseExact = false; break;
+      case 'aana': mg = v * AANA_G * 1000; isBaseExact = true; break;
       case 'troy_oz': mg = v * TROY_OZ_G * 1000; isBaseExact = false; break;
       default:
         return { valid: false, errorBn: 'অবৈধ একক।', errorEn: 'Invalid unit.' };
@@ -2071,6 +2073,7 @@ input, textarea, select {
     const points = ct * POINTS_PER_CARAT;
     const ratti = mg / rMg;
     const tola = g / TOLA_G;
+    const aana = g / AANA_G;
     const troyOz = g / TROY_OZ_G;
 
     const rattiPerCt = rMg / CARAT_MG; // e.g., 182/200 = 0.91 exact
@@ -2080,7 +2083,7 @@ input, textarea, select {
       valid: true,
       rattiMg: rMg,
       isBaseExact,
-      values: { mg, g, kg, ct, points, ratti, tola, troyOz },
+      values: { mg, g, kg, ct, points, ratti, tola, aana, troyOz },
       rattiReferenceSummary: {
         mg: rMg,
         g: rMg / 1000,
@@ -2524,6 +2527,7 @@ input, textarea, select {
     CARAT_MG,
     POINTS_PER_CARAT,
     TOLA_G,
+    AANA_G,
     TROY_OZ_G,
     roundValue,
     formatNumber,
@@ -3064,7 +3068,7 @@ input, textarea, select {
       { tab: 'chart', sub: '', accent: 'accent-gold', iconColor: '#9B7832', icon: 'bar-chart-2', titleBn: 'ক্যারেটেজ রেট চার্ট (9K–24KF)', titleEn: 'Karatage Rate Chart (9K–24KF)', descBn: 'যেকোনো ক্যারেটে ক্লিক করে তাৎক্ষণিক দর ও ওজন রূপান্তর দেখুন', descEn: 'Click any karat row or bar for instant rate & weight conversion' },
       { tab: 'tools', sub: 'gold', accent: 'accent-emerald', iconColor: '#0B4F3A', icon: 'coins', titleBn: 'গয়নার মূল্য ক্যালকুলেটর', titleEn: 'Jewellery Price Calculator', descBn: 'একাধিক গয়না, স্টোন ভ্যালু, মজুরি, GST ও অন-স্ক্রিন ক্যাশ মেমো', descEn: 'Multi-item net weight, stone value, making charges, GST & Cash Memo' },
       { tab: 'tools', sub: 'exchange', accent: 'accent-ruby', iconColor: '#B91C1C', icon: 'repeat', titleBn: 'বিশুদ্ধতা এক্সচেঞ্জ', titleEn: 'Gold Purity Exchange', descBn: 'পুরনো গয়না বদলে নতুন বিশুদ্ধতার ওজন ও অনুমান', descEn: 'Theoretical equivalent & practical showroom exchange' },
-      { tab: 'tools', sub: 'converter', accent: 'accent-sapphire', iconColor: '#1D4ED8', icon: 'scale', titleBn: 'ইউনিট কনভার্টার', titleEn: 'Unit Converter', descBn: `ক্যারেট, রতি (${state.rattiMg}mg), পয়েন্ট, গ্রাম, তোলা`, descEn: `Carat, Ratti (${state.rattiMg}mg), Points, Gram & Tola` },
+      { tab: 'tools', sub: 'converter', accent: 'accent-sapphire', iconColor: '#1D4ED8', icon: 'scale', titleBn: 'ইউনিট কনভার্টার', titleEn: 'Unit Converter', descBn: `ক্যারেট, রতি (${state.rattiMg}mg), আনা (০.৭২৯g), গ্রাম, ভরি/তোলা`, descEn: `Carat, Ratti (${state.rattiMg}mg), Aana (0.729g), Gram & Tola` },
       { tab: 'learn', sub: 'diamond4cs', accent: 'accent-amethyst', iconColor: '#7C3AED', icon: 'gem', titleBn: 'হীরে ও প্লাটিনাম ইন্টেলিজেন্স', titleEn: 'Diamond & Platinum Guide', descBn: 'GIA স্কেল, অ্যানাটমি, ডসিয়ার ও প্লাটিনাম 950 তথ্য', descEn: 'GIA scales, anatomy, dossier & Platinum 950 guide' },
       { tab: 'huid', sub: '', accent: 'accent-gold', iconColor: '#B4861C', icon: 'badge-check', titleBn: 'HUID ও BIS Care অ্যাপ', titleEn: 'HUID & BIS Care Guide', descBn: 'HUID কী, পুরনো বনাম নতুন, যাচাই ও অ্যাপ ডাউনলোড', descEn: 'What is HUID, Old vs New, Verify steps & App links' },
       { tab: 'protect', sub: '', accent: 'accent-teal', iconColor: '#0D9488', icon: 'shield-check', titleBn: 'ক্রেতা সুরক্ষা ও HUID', titleEn: 'Buyer Protection & HUID', descBn: 'গয়না কেনার আগে ৭টি জরুরি যাচাই চেকলিস্ট', descEn: '7-point pre-purchase verification checklist' }
@@ -4290,7 +4294,7 @@ input, textarea, select {
         <div class="card-header">
           <div>
             <h2 class="card-title">${t('converterTitle')}</h2>
-            <p class="card-subtitle">${state.lang === 'bn' ? `বর্তমান রতি রেফারেন্স: ১ রতি = ${state.rattiMg} mg` : `Active Ratti Reference: 1 Ratti = ${state.rattiMg} mg`}</p>
+            <p class="card-subtitle">${state.lang === 'bn' ? `১ রতি = ${state.rattiMg} mg • ১ ভরি / তোলা = ১৬ আনা (১১.৬৬৪g) • ১ আনা = ০.৭২৯g` : `1 Ratti = ${state.rattiMg} mg • 1 Bhori / Tola = 16 Aanas (11.664g) • 1 Aana = 0.729g`}</p>
           </div>
           <span class="badge badge-exact">${t('exactBadge')}</span>
         </div>
@@ -4307,7 +4311,8 @@ input, textarea, select {
               <option value="points">Points / Cents</option>
               <option value="g">Gram (g)</option>
               <option value="mg">Milligram (mg)</option>
-              <option value="tola">Tola</option>
+              <option value="tola">Tola / Bhori (16 Aanas)</option>
+              <option value="aana">Aana / আনা (0.729g)</option>
               <option value="troy_oz">Troy Ounce (oz t)</option>
               <option value="kg">Kilogram (kg)</option>
             </select>
@@ -5062,6 +5067,7 @@ input, textarea, select {
   // EVENT BINDINGS & LIVE CALCULATOR EXECUTION
   // =========================================================
   function bindDynamicEvents() {
+    if (jwGuideEl) syncGuideAudioUi();
     const audioBtn = document.getElementById('jw-audio-toggle-btn');
     if (audioBtn) {
       syncWelcomeAudioUi();
@@ -6107,17 +6113,21 @@ input, textarea, select {
         }
         const v = conv.values;
         const exactRatti = conv.isBaseExact;
+        const exactMass = exactRatti || ucUnit.value === 'tola' || ucUnit.value === 'aana';
+        const ctDec = (ucUnit.value === 'ct' || v.ct < 10) ? 2 : 0;
+        const rattiDec = (ucUnit.value === 'ratti' || v.ratti < 10) ? 2 : 0;
         box.innerHTML = `
           <table class="breakdown-table">
             <tbody>
-              <tr><td>Carat (ct)</td><td class="num"><strong>${E.formatDisplayValue({ value: v.ct, unit: 'ct', isExact: exactRatti, decimals: 4, lang: state.lang })}</strong></td></tr>
-              <tr><td>Points / Cents</td><td class="num"><strong>${E.formatDisplayValue({ value: v.points, unit: 'pts', isExact: exactRatti, decimals: 2, lang: state.lang })}</strong></td></tr>
-              <tr><td>Ratti (${state.rattiMg} mg ref)</td><td class="num"><strong>${E.formatDisplayValue({ value: v.ratti, unit: 'Ratti', isExact: exactRatti, decimals: 4, lang: state.lang })}</strong></td></tr>
-              <tr><td>Gram (g)</td><td class="num"><strong>${E.formatDisplayValue({ value: v.g, unit: 'g', isExact: exactRatti, decimals: 4, lang: state.lang })}</strong></td></tr>
-              <tr><td>Milligram (mg)</td><td class="num"><strong>${E.formatDisplayValue({ value: v.mg, unit: 'mg', isExact: exactRatti, decimals: 2, lang: state.lang })}</strong></td></tr>
-              <tr><td>Tola</td><td class="num">${E.formatDisplayValue({ value: v.tola, unit: 'Tola', isExact: false, decimals: 4, lang: state.lang })}</td></tr>
-              <tr><td>Troy Ounce</td><td class="num">${E.formatDisplayValue({ value: v.troyOz, unit: 'oz t', isExact: false, decimals: 4, lang: state.lang })}</td></tr>
-              <tr><td>Kilogram (kg)</td><td class="num">${E.formatDisplayValue({ value: v.kg, unit: 'kg', isExact: exactRatti, decimals: 6, lang: state.lang })}</td></tr>
+              <tr><td>Carat (ct)</td><td class="num"><strong>${E.formatDisplayValue({ value: v.ct, unit: 'ct', isExact: exactRatti, decimals: ctDec, lang: state.lang })}</strong></td></tr>
+              <tr><td>Points / Cents</td><td class="num"><strong>${E.formatDisplayValue({ value: v.points, unit: 'pts', isExact: exactRatti, decimals: 0, lang: state.lang })}</strong></td></tr>
+              <tr><td>Ratti (${state.rattiMg} mg ref)</td><td class="num"><strong>${E.formatDisplayValue({ value: v.ratti, unit: 'Ratti', isExact: exactRatti, decimals: rattiDec, lang: state.lang })}</strong></td></tr>
+              <tr><td>Gram (g)</td><td class="num"><strong>${E.formatDisplayValue({ value: v.g, unit: 'g', isExact: exactMass, decimals: 3, lang: state.lang })}</strong></td></tr>
+              <tr><td>Milligram (mg)</td><td class="num"><strong>${E.formatDisplayValue({ value: v.mg, unit: 'mg', isExact: exactMass, decimals: 0, lang: state.lang })}</strong></td></tr>
+              <tr><td>${state.lang === 'bn' ? 'ভরি / তোলা (১ ভরি = ১৬ আনা)' : 'Tola / Bhori (1 Bhori = 16 Aanas)'}</td><td class="num"><strong>${E.formatDisplayValue({ value: v.tola, unit: 'Tola', isExact: ucUnit.value === 'tola' || ucUnit.value === 'aana', decimals: 2, lang: state.lang })}</strong></td></tr>
+              <tr><td>${state.lang === 'bn' ? 'আনা (১ আনা = ০.৭২৯g)' : 'Aana (1 Aana = 0.729g)'}</td><td class="num"><strong>${E.formatDisplayValue({ value: v.aana, unit: 'Aana', isExact: true, decimals: 2, lang: state.lang })}</strong></td></tr>
+              <tr><td>Troy Ounce</td><td class="num">${E.formatDisplayValue({ value: v.troyOz, unit: 'oz t', isExact: false, decimals: 2, lang: state.lang })}</td></tr>
+              <tr><td>Kilogram (kg)</td><td class="num">${E.formatDisplayValue({ value: v.kg, unit: 'kg', isExact: exactMass, decimals: 3, lang: state.lang })}</td></tr>
             </tbody>
           </table>`;
       };
@@ -6529,7 +6539,7 @@ input, textarea, select {
               <ol style="margin:0;padding-left:18px;font-size:0.82rem;line-height:1.58;color:var(--text);">
                 <li><strong>Splash &amp; Audio:</strong> Click Enter on the splash screen to launch with welcome audio; switch <code>BN / EN</code> anytime in the top bar.</li>
                 <li><strong>Karatage Rate Chart:</strong> Enter today's 24K Gold, Silver, and Platinum rates to auto-generate 9K–24K per-gram and 10g tables.</li>
-                <li><strong>8 Calculators:</strong> Use Gold Price (multi-item, making charges, stone deductions, 3% GST), Purity Exchange, Alloy Mfg, Silver, Platinum, Diamond &amp; Gemstone, Unit Converter (1 Tola = 1 Bhori = 11.664g), and GST Engine.</li>
+                <li><strong>8 Calculators:</strong> Use Gold Price (multi-item, making charges, stone deductions, 3% GST), Purity Exchange, Alloy Mfg, Silver, Platinum, Diamond &amp; Gemstone, Unit Converter (1 Tola = 1 Bhori = 16 Aanas = 11.664g; 1 Aana = 0.729g), and GST Engine.</li>
                 <li><strong>Intelligence &amp; Protection:</strong> Explore 16 Gemstones, Birthstones, Diamond 4Cs, complete GIA certification, Jewellery Care, and BIS Hallmark/HUID checklists.</li>
                 <li><strong>1-Click Share &amp; Draggable WhatsApp:</strong> Use the top <strong>📤 Share</strong> button anytime, and drag the floating WhatsApp button anywhere on screen.</li>
               </ol>
@@ -6669,6 +6679,12 @@ input, textarea, select {
       descEl.textContent = jwGuideLang === 'bn'
         ? 'ওয়েবসাইটের লক্ষ্য, ৮টি ক্যালকুলেটর, রত্নবিদ্যা ও BIS সুরক্ষা গাইডের পূর্ণাঙ্গ পরিচিতি'
         : 'Brief overview of our mission, 8 precision calculators, gemology, 4Cs/GIA & BIS protection';
+    }
+    if (bar && jwGuideEl && playing) bar.style.display = 'flex';
+    if (titleEl) {
+      titleEl.textContent = jwGuideLang === 'bn'
+        ? (playing ? '🔊 চলছে: বাংলা পোর্টাল গাইড' : '🎧 বাংলা পোর্টাল গাইড')
+        : (playing ? '🔊 Playing: English Portal Guide' : '🎧 English Portal Guide');
     }
     if (toggleBtn) {
       toggleBtn.textContent = playing ? '⏸ Pause' : '▶ Play';
@@ -6985,6 +7001,34 @@ input, textarea, select {
       }
       const guideTrg = e.target.closest('[data-open-user-guide-modal]');
       if (guideTrg) { e.preventDefault(); openUserGuideModal(); return; }
+      const bnTop = e.target.closest('#jw-guide-bn-btn');
+      if (bnTop) { e.preventDefault(); togglePortalGuideAudio('bn'); return; }
+      const enTop = e.target.closest('#jw-guide-en-btn');
+      if (enTop) { e.preventDefault(); togglePortalGuideAudio('en'); return; }
+      const guidePlayTrg = e.target.closest('[data-play-guide]');
+      if (guidePlayTrg) {
+        e.preventDefault();
+        togglePortalGuideAudio(guidePlayTrg.getAttribute('data-play-guide'));
+        return;
+      }
+      const guideBarToggle = e.target.closest('#jw-guide-bar-toggle');
+      if (guideBarToggle) {
+        e.preventDefault();
+        togglePortalGuideAudio(jwGuideLang);
+        return;
+      }
+      const guideBarClose = e.target.closest('#jw-guide-bar-close');
+      if (guideBarClose) {
+        e.preventDefault();
+        if (jwGuideEl) {
+          jwGuideEl.pause();
+          try { jwGuideEl.currentTime = 0; } catch (_) {}
+        }
+        const gbar = document.getElementById('jw-guide-player-bar');
+        if (gbar) gbar.style.display = 'none';
+        syncGuideAudioUi();
+        return;
+      }
       const shareTrg = e.target.closest('[data-open-share-modal], #jw-topbar-share-btn');
       if (shareTrg) {
         e.preventDefault();
