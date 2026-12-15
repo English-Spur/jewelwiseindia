@@ -1,52 +1,34 @@
 # JEWELLWISE INDIA
-**Know More. Calculate Better. Buy Smarter.**
 
-Made by **SHOVAN KAPRI** *(15+ Years of Experience in Indian Retail Jewellery Sales Trade)*
+**Know More. Calculate Better. Buy Smarter.**  
+Created by **Shovan Kapri (শোভন কাপড়ী)** — *15+ Years of Jewellery Retail Expertise*
 
-## Overview
-JEWELLWISE INDIA is a Bengali-first, bilingual (Bengali & English) Jewellery Buying Intelligence Platform designed for Indian jewellery buyers, showroom professionals, and students.
+---
 
-## Project Structure
-```
-jewelwise-india/
-├── index.html
-├── README.md
-├── css/
-│   └── styles.css
-├── data/
-│   └── reference-data.js
-├── translations/
-│   └── dict.js
-├── js/
-│   ├── engines.js
-│   └── app.js
-└── tests/
-    └── run-tests.js
-```
+## Upload to GitHub Pages (Zero Folders)
+Upload all **7 flat files** directly to the root of your GitHub repository using **Add file → Upload files → choose your files**:
+1. `index.html` — Spinning Diamond Welcome Screen & Enter Button
+2. `app.html` — Complete JEWELLWISE INDIA Web Application
+3. `welcome-audio.mp3` — Bengali Welcome Audio with Soft Instrumental
+4. `welcome-audio-en.mp3` — English Welcome Audio with Soft Instrumental
+5. `full-guide-audio.mp3` — Complete Feature & How-To-Use Walkthrough Audio (Bengali)
+6. `award-video.mp4` — Forevermark Award Video
+7. `README.md` — Bilingual User Guide & Setup Documentation
 
-## Key Modules & Formulas
-- **Central Calculation Display Standard**: Exact reference conversions (e.g., `1 ct = 200 mg`, `1 Ratti = 182 mg`) omit `Approx.`; practical/rounded estimates always display `Approx.` / `প্রায়`.
-- **Interactive Karatage Rate & Conversion Chart (9K–24KF)**: Click any karat row or Chart.js bar to view instant fineness, pure gold %, BIS hallmark grade status (24KS `995` vs 24KF `999` bullion), and equivalent weights.
-- **Gold Jewellery Price Calculator**: `Net Weight = Gross - Stone - Non-Gold`, explicit rate-basis scaling, making charges (`%`, `₹/g`, fixed), wastage, GST (`3%` HSN 7113), and Option A (`₹0`) / Option B (`per article × qty`) hallmarking.
-- **Gold Purity Exchange vs. Alloy Manufacturing**: Strictly separated engines (`Target Weight = Old Net Weight × Old Fineness / Target Fineness`), never auto-applying arbitrary loss percentages.
-- **Silver (IS 2112:2025), Platinum, Diamond & Unit Converter**: Configurable regional Ratti (`182mg` default).
-- **GST Tax Intelligence Engine**: Verified against CBIC / GST Council HSN schedules (7113 `3%`, 7102 cut diamonds `1.5%`, 7103 loose gemstones `0.25%`, SAC 9988 job-work `5%`, separate hallmarking fee marked `Requires verification`).
+---
 
-## Official Reference Sources (Verified 2026-12-14)
-- Bureau of Indian Standards (BIS): https://www.bis.gov.in/ (IS 1417 Gold, IS 2112:2025 Silver, HUID)
-- Central Board of Indirect Taxes and Customs (CBIC): https://www.cbic.gov.in/
+## বাংলা ব্যবহার গাইড (Bengali User Guide)
+1. **স্প্ল্যাশ স্ক্রিন ও অডিও:** সাইট খোলার পর **"💎 জুয়েলারি জগতে প্রবেশ করুন"** বাটনে ক্লিক করলে বাংলা স্বাগতম অডিওসহ মূল অ্যাপ চালু হবে। ওপরে `EN` বাটনে ক্লিক করলে ইংরেজি অডিও শুনতে পাবেন।
+2. **ক্যারেটেজ রেট চার্ট:** আজকের ২৪K সোনা, রুপো ও প্লাটিনাম রেট বসালে ৯K থেকে ২৪K পর্যন্ত প্রতি গ্রাম ও ১০ গ্রামের দাম তৈরি হবে।
+3. **৮টি ক্যালকুলেটর:** সোনা মূল্য, বিশুদ্ধতা এক্সচেঞ্জ, অ্যালয় তৈরি, রুপো, প্লাটিনাম, হীরে-রত্ন, ইউনিট কনভার্টার (১ তোলা = ১ ভরি = ১১.৬৬৪ গ্রাম) এবং ৩% GST ইঞ্জিন।
+4. **জ্ঞানভাণ্ডার ও সুরক্ষা:** ১৬টি রত্ন, বার্থস্টোন, ডায়মন্ড 4Cs, GIA সার্টিফিকেশন, গয়নার যত্ন এবং BIS হলমার্কিং / HUID যাচাই।
+5. **১-ক্লিক শেয়ার ও ড্র্যাগেবল WhatsApp:** টপবারের **📤 শেয়ার** বাটনে এক ক্লিকে শেয়ার করুন; আর নিচের WhatsApp বাটনটি আঙুল বা মাউস দিয়ে টেনে স্ক্রিনের যেকোনো জায়গায় সরিয়ে রাখতে পারবেন।
 
-## Running Automated Tests
-```bash
-node tests/run-tests.js
-```
+---
 
-## GitHub Pages Deployment
-1. Push the `jewelwise-india/` directory contents to a GitHub repository.
-2. Go to **Settings → Pages → Build and deployment → Deploy from a branch (`main` / `/root`)**.
-3. Open your live GitHub Pages URL.
-
-## Known Limitations & Future SaaS Roadmap
-- Version 1 stores preferences and saved estimates in browser `LocalStorage` (not a cloud account).
-- Metal rates are user-entered manual references, not live market feeds.
-- Future SaaS tiers (Free, Premium, Professional) will add Firebase/Supabase auth, cloud sync, and Razorpay billing.
+## English User Guide
+1. **Splash & Bilingual Audio:** Click **Enter** on the diamond splash screen to launch with Bengali welcome audio; toggle `BN / EN` anytime in the top bar for English audio.
+2. **Karatage Rate Chart:** Enter 24K Gold, Silver, and Platinum rates to generate 9K–24K per-gram and 10g charts.
+3. **8 Calculation Engines:** Gold Price (multi-item, making charges, stone deductions, 3% GST), Purity Exchange, Alloy Manufacturing, Silver, Platinum, Diamond & Gemstone, Unit Converter (1 Tola = 1 Bhori = 11.664g), and GST Engine.
+4. **Intelligence & Protection:** 16 Gemstones, Birthstones, Diamond 4Cs, complete GIA certification, Jewellery Care, and BIS Hallmark/HUID verification checklists.
+5. **1-Click Share & Draggable WhatsApp:** Use the top **📤 Share** button for instant sharing, and drag the floating WhatsApp button anywhere on screen.
