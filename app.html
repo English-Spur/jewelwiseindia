@@ -1070,6 +1070,63 @@ input, textarea, select {
   transition: width 0.5s ease;
 }
 
+
+/* === Universal Fluid Screen-Adaptive Safety (Zero Right-Edge Clipping) === */
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+.app-shell,
+.main-wrap,
+.content-area,
+.card,
+.hero-banner,
+.hero-banner-grid,
+.dia-anatomy-grid,
+.footer-grid,
+.grid-2,
+.grid-3,
+.grid-4,
+.form-grid,
+.table-wrap {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.card, .hero-banner {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+@media (max-width: 767px) {
+  .content-area {
+    padding: 12px 10px 24px !important;
+  }
+  .card {
+    padding: 14px 12px !important;
+  }
+  .hero-banner {
+    padding: 16px 14px !important;
+  }
+  .hero-banner h1 {
+    font-size: clamp(1.35rem, 6vw, 1.85rem) !important;
+  }
+  .topbar {
+    padding: 8px 10px !important;
+  }
+  .topbar-actions {
+    gap: 5px !important;
+  }
+  .modal-card {
+    width: calc(100vw - 20px) !important;
+    max-width: calc(100vw - 20px) !important;
+    margin: 10px !important;
+  }
+}
+
 </style>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -3068,7 +3125,7 @@ input, textarea, select {
       <div style="background:linear-gradient(135deg,#FBF8F1 0%,#F3EFE4 100%);border:1px solid #DFD3B8;border-left:4px solid #D4AF37;border-radius:12px;padding:${compact ? '14px 16px' : '18px 20px'};margin-bottom:14px;">
         <div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;">
           <img src="${CREATOR_GALLERY_ITEMS[1].src}" alt="Shovan Kapri — Senco Gold & Diamonds & Forevermark" style="width:${compact ? '92px' : '124px'};height:${compact ? '110px' : '150px'};object-fit:cover;object-position:top center;border-radius:10px;border:2px solid #D4AF37;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,0.1);" />
-          <div style="flex:1;min-width:240px;">
+          <div style="flex:1;min-width:min(100%, 240px);">
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
               <span style="background:#0B4F3A;color:#D4AF37;font-size:0.72rem;font-weight:700;padding:2px 9px;border-radius:999px;letter-spacing:0.4px;">AUTHOR'S NOTE</span>
               <strong style="color:#0B4F3A;font-size:0.98rem;">${isBn ? 'নির্মাতার কথা — শোভন কাপড়ী' : "Author's Note — Shovan Kapri"}</strong>
@@ -3132,6 +3189,7 @@ input, textarea, select {
               <button class="btn" style="background:linear-gradient(135deg,#BE123C,#9F1239);color:#FFFFFF;border:1px solid rgba(255,255,255,0.2);" data-jump-tab="tools" data-jump-sub="gold">${t('goldCalcTitle')}</button>
               <button class="btn" style="background:linear-gradient(135deg,#0284C7,#1D4ED8);color:#FFFFFF;border:1px solid rgba(255,255,255,0.2);" data-jump-tab="learn" data-jump-sub="diamond4cs">${state.lang === 'bn' ? 'হীরে ও প্লাটিনাম' : 'Diamond & Platinum'}</button>
               <button class="btn" style="background:linear-gradient(135deg,#7C3AED,#5B21B6);color:#FFFFFF;border:1px solid rgba(255,255,255,0.2);" data-open-gallery="all">🎬 ${state.lang === 'bn' ? 'নির্মাতা, ছবি ও ভিডিও' : 'Creator Gallery & Video'}</button>
+              <button class="btn" style="background:linear-gradient(135deg,#0D9488,#0F766E);color:#FFFFFF;border:1px solid rgba(255,255,255,0.2);" data-go-tab="huid">🛡️ ${state.lang === 'bn' ? 'HUID হলমার্ক গাইড' : 'HUID Guide'}</button>
             </div>
           </div>
           <div>
@@ -3270,7 +3328,7 @@ input, textarea, select {
           </div>
         </div>
         ${state.showHomeGallery ? `
-          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%, 210px), 1fr));gap:12px;">
             ${CREATOR_GALLERY_ITEMS.map(it => `
               <figure ${it.type === 'image' ? `data-open-gallery="${it.key}"` : ''} style="margin:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg-ivory);${it.type === 'image' ? 'cursor:pointer;' : ''}">
                 ${it.type === 'image'
@@ -3345,7 +3403,7 @@ input, textarea, select {
         </div>
 
         <div style="background:var(--bg-ivory);padding:16px;border-radius:12px;border:1px solid var(--border);margin-bottom:14px;">
-          <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));">
+          <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%, 190px), 1fr));">
             <div class="field">
               <label>${state.lang === 'bn' ? 'বেস সোনার দর (₹ / প্রতি গ্রাম)' : 'Base Gold Rate (₹ / Per Gram)'}</label>
               <input type="number" step="0.01" min="1" class="input num-en" id="chart-base-rate" value="${state.manualRates.goldEnteredValue || baseRate}" />
@@ -3693,11 +3751,11 @@ input, textarea, select {
 
         <div style="background:var(--bg-ivory);padding:14px;border-radius:12px;border:1px solid var(--border);margin-bottom:16px;">
           <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;">
-            <div class="field" style="flex:1;min-width:190px;">
+            <div class="field" style="flex:1;min-width:min(100%, 190px);">
               <label>${state.lang === 'bn' ? 'দর (₹ / প্রতি গ্রাম — Per Gram)' : 'Gold Rate (₹ / Per Gram)'}</label>
               <input type="number" step="0.01" class="input num-en" id="gc-rate" value="${Number(state.manualRates.goldPerGram).toFixed(2)}" />
             </div>
-            <div class="field" style="flex:1;min-width:210px;">
+            <div class="field" style="flex:1;min-width:min(100%, 210px);">
               <label>${t('goldPurity')}</label>
               <select class="select" id="gc-purity">
                 ${D.GOLD_PURITIES.map(p => `<option value="${p.fineness}" ${p.fineness == activePurity ? 'selected' : ''}>${esc(state.lang === 'bn' ? p.labelBn : p.labelEn)}</option>`).join('')}
@@ -3773,7 +3831,7 @@ input, textarea, select {
             ${items.map((it, idx) => `
               <div class="gc-neat-card gc-item-card" data-idx="${idx}">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border);flex-wrap:wrap;">
-                  <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:200px;">
+                  <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:min(100%, 200px);">
                     <span class="badge badge-exact">#${idx + 1}</span>
                     <input type="text" class="input gc-it-name" data-idx="${idx}" placeholder="${state.lang === 'bn' ? `প্রোডাক্ট নাম (যেমন: রিং / নেকলেস #${idx + 1})` : `Product Name (e.g. Ring #${idx + 1})`}" value="${esc(it.name || '')}" style="max-width:260px;padding:7px 10px;" />
                   </div>
@@ -4241,7 +4299,7 @@ input, textarea, select {
   function renderDiamondCalc() {
     const isBn = state.lang === 'bn';
     return `
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px;align-items:start;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 340px), 1fr));gap:18px;align-items:start;">
       <div class="card" style="margin-bottom:0;">
         <div class="card-header">
           <div>
@@ -4372,7 +4430,7 @@ input, textarea, select {
 
   function renderGstEngine() {
     return `
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px;align-items:start;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 340px), 1fr));gap:18px;align-items:start;">
       <div class="card" style="margin-bottom:0;">
         <div class="card-header">
           <div>
@@ -4515,7 +4573,7 @@ input, textarea, select {
           </div>
 
           <div class="accent-amethyst" style="background:linear-gradient(135deg,#FBF8FF,#F3EEFF);border:1px solid #DDD6FE;border-radius:12px;padding:14px 16px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-            <div style="flex:1;min-width:240px;">
+            <div style="flex:1;min-width:min(100%, 240px);">
               <div style="font-weight:700;color:#5B21B6;font-size:0.95rem;">${state.lang === 'bn' ? '📚 এই সেকশন সম্পর্কে আরও বিস্তারিত জানতে চান?' : '📚 Want Deeper Details on Diamond & Platinum?'}</div>
               <div style="font-size:0.84rem;color:var(--charcoal);margin-top:3px;">${state.lang === 'bn' ? 'আরও ডিটেইলসে জানতে আমাদের JEWEL-GYAN ওয়েবসাইটে যান (PDF সেকশনে সম্পূর্ণ গাইড পাবেন) বা সরাসরি PDF খুলুন। হীরের ৪সি ও ডসিয়ার শিক্ষামূলক তথ্যসূত্রের জন্য GIA (Gemological Institute of America)-এর প্রতি কৃতজ্ঞতা প্রকাশ করছি।' : 'Visit our JEWEL-GYAN portal (see its PDF section) or open the reference PDF directly. We gratefully acknowledge GIA (Gemological Institute of America) for its 4Cs & Dossier educational standards.'}</div>
             </div>
@@ -5081,7 +5139,7 @@ input, textarea, select {
           <a href="https://wa.me/918158874131?text=${encodeURIComponent('Hello Shovan, I want to connect for Jewellery Retail Sales, Marketing, Concept or Training.')}" target="_blank" rel="noopener noreferrer" class="btn" style="background:linear-gradient(135deg,#128C7E,#075E54);color:#FFFFFF;text-decoration:none;">💬 WhatsApp: +91 8158874131</a>
         </div>
         <div style="margin-top:14px;">${renderAuthorNoteHtml(false)}</div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:14px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%, 190px), 1fr));gap:12px;margin-top:14px;">
           ${CREATOR_GALLERY_ITEMS.map(it => `
             <figure ${it.type === 'image' ? `data-open-gallery="${it.key}"` : ''} style="margin:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg-ivory);${it.type === 'image' ? 'cursor:pointer;' : ''}">
               ${it.type === 'image'
@@ -6330,7 +6388,7 @@ input, textarea, select {
                   <button type="button" class="btn btn-outline" style="background:rgba(255,255,255,0.12);color:#FFFFFF;border-color:rgba(255,255,255,0.3);" data-modal-tab="${items[(selectedIdx + 1) % items.length].key}">${state.lang === 'bn' ? 'পরেরটি' : 'Next'} →</button>
                 </div>
               </div>`
-            : `${activeKey === 'all' ? renderAuthorNoteHtml(true) : ''}<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;">
+            : `${activeKey === 'all' ? renderAuthorNoteHtml(true) : ''}<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%, 200px), 1fr));gap:12px;">
                 ${filteredItems.map(it => `
                   <div data-modal-tab="${it.key}" style="border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--bg-ivory);cursor:pointer;">
                     ${it.type === 'image'
@@ -6469,7 +6527,7 @@ input, textarea, select {
               : 'From my very first step at <strong>Dutta Guinea Palace</strong> in 2005 across a 15+ year journey in the jewellery industry, I remain deeply indebted to every person and institution whose trust and support made this path possible:'}
           </p>
 
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-bottom:16px;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 250px), 1fr));gap:12px;margin-bottom:16px;">
             ${people.map(p => `
               <div style="background:linear-gradient(135deg,#FBF8F1 0%,#F5F0E3 100%);border:1px solid #DFD3B8;border-left:4px solid #D4AF37;border-radius:10px;padding:12px 14px;">
                 <div style="font-weight:700;color:#0B4F3A;font-size:0.94rem;">${esc(isBn ? p.nameBn : p.nameEn)}</div>
@@ -6483,7 +6541,7 @@ input, textarea, select {
             <div style="font-weight:700;color:#0B4F3A;font-size:0.88rem;margin-bottom:8px;">
               🏛️ ${isBn ? 'কর্মজীবনের ৮টি রিটেল ব্র্যান্ড ও প্রতিষ্ঠান (২০০৫ থেকে ধাপে ধাপে)' : '8 Retail Brands & Career Path (Step-by-Step Since 2005)'}
             </div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 220px), 1fr));gap:8px;">
               ${workplaces.map(w => `
                 <div style="background:#FFFFFF;border:1px solid #C8DDD2;border-radius:8px;padding:7px 10px;">
                   <div style="color:#0B4F3A;font-size:0.82rem;font-weight:700;">${esc(w.name)}</div>
@@ -6565,7 +6623,7 @@ input, textarea, select {
           <button type="button" class="btn btn-outline" id="jw-guide-close" style="padding:6px 12px;">✕</button>
         </div>
         <div style="padding:16px 20px;max-height:74vh;overflow-y:auto;">
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-bottom:14px;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 260px), 1fr));gap:10px;margin-bottom:14px;">
             <div style="background:linear-gradient(135deg,var(--emerald) 0%,var(--emerald-dark) 100%);color:#FFF;padding:12px 14px;border-radius:10px;border:1px solid var(--gold);">
               <div style="font-weight:700;color:#FDE68A;font-size:0.84rem;margin-bottom:6px;">🎧 বাংলা গাইড অডিও (Bengali Guide)</div>
               <audio controls controlsList="nodownload" src="${GUIDE_AUDIO_BN_SRC}" style="width:100%;height:36px;"></audio>
@@ -6576,7 +6634,7 @@ input, textarea, select {
             </div>
           </div>
 
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 290px), 1fr));gap:14px;">
             <div style="background:var(--bg-ivory);border:1px solid var(--border);border-radius:10px;padding:13px;">
               <h4 style="margin:0 0 8px;color:var(--emerald-dark);font-size:0.94rem;">🇮🇳 বাংলা ব্যবহার গাইড</h4>
               <ol style="margin:0;padding-left:18px;font-size:0.82rem;line-height:1.58;color:var(--text);">
@@ -7080,6 +7138,23 @@ input, textarea, select {
         const gbar = document.getElementById('jw-guide-player-bar');
         if (gbar) gbar.style.display = 'none';
         syncGuideAudioUi();
+        return;
+      }
+      const goTabTrg = e.target.closest('[data-go-tab]');
+      if (goTabTrg) {
+        e.preventDefault();
+        const tab = goTabTrg.getAttribute('data-go-tab');
+        const sub = goTabTrg.getAttribute('data-go-sub');
+        if (tab) {
+          state.activeTab = tab;
+          if (sub !== null && sub !== '') state.activeSubTab = sub;
+          state.searchQuery = '';
+          const searchInp = document.getElementById('global-search-input');
+          if (searchInp) searchInp.value = '';
+          saveState();
+          renderApp();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
         return;
       }
       const shareTrg = e.target.closest('[data-open-share-modal], #jw-topbar-share-btn');
