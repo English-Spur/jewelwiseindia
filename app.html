@@ -1101,6 +1101,26 @@ html, body {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
+/* Fix: keep Karatage Rate Chart & numeric tables horizontal/readable on mobile */
+#karatage-table {
+  min-width: 680px;
+  white-space: nowrap;
+}
+#karatage-table th,
+#karatage-table td {
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  white-space: nowrap !important;
+}
+.breakdown-table th,
+.breakdown-table td {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.breakdown-table td.num,
+.breakdown-table th.num {
+  white-space: nowrap;
+}
 @media (max-width: 767px) {
   .content-area {
     padding: 12px 10px 24px !important;
@@ -3466,7 +3486,7 @@ html, body {
           <canvas id="karatageBarChart"></canvas>
         </div>
 
-        <div style="overflow-x:auto;">
+        <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;width:100%;">
           <table class="breakdown-table" id="karatage-table">
             <thead>
               <tr>
